@@ -1,0 +1,17 @@
+/data/raw/
+/data/lookup/
+
+*.zip
+*.parquet
+*.pem
+*.key
+
+.env
+.env.*
+credentials
+credentials.*
+.credentials
+.aws/
+
+__pycache__/
+.ipynb_checkpoints/
