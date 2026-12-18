@@ -1,17 +1,29 @@
-/data/raw/
-/data/lookup/
+# Dataset
+data/raw/
+data/lookup/
 
+# Large files
 *.zip
 *.parquet
+
+# AWS credentials
+.aws/
+credentials
+.env
+.env.*
 *.pem
 *.key
 
-.env
-.env.*
-credentials
-credentials.*
-.credentials
-.aws/
-
+# Python
 __pycache__/
-.ipynb_checkpoints/
+*.pyc
+.venv/
+venv/
+
+# Evidence - tam thoi luu tren may
+evidence/
+
+.venv/
+venv/
+__pycache__/
+*.log
