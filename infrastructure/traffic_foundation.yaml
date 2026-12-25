@@ -1,0 +1,113 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Open Traffic Data Analysis - Week 3 IaC Foundation (S3 Data Lake, Glue Data Catalog,
+  and Athena WorkGroup). Strictly complies with AWS Academy Learner Lab: creates NO IAM
+  Users or IAM Roles. Deploy with a separate test BucketName/DatabaseName/WorkGroupName
+  to avoid colliding with production Week 1-2 resources.
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Globally unique S3 bucket name for the test/recreated stack
+    Default: open-traffic-nyc-taxi-iac-test-24110198
+    AllowedPattern: '^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$'
+
+  GlueDatabaseName:
+    Type: String
+    Description: AWS Glue Data Catalog database name
+    Default: traffic_analytics_iac_test_db
+    AllowedPattern: '^[a-z0-9_]{1,255}$'
+
+  AthenaWorkGroupName:
+    Type: String
+    Description: Amazon Athena WorkGroup name
+    Default: traffic-wg-iac-test
+    AllowedPattern: '^[a-zA-Z0-9._-]{1,128}$'
+
+  BytesScannedCutoff:
+    Type: Number
+    Description: Maximum bytes scanned per Athena query (default 10 GiB = 10737418240)
+    Default: 10737418240
+    MinValue: 10485760
+
+  ProjectTag:
+    Type: String
+    Description: Governance tag Project
+    Default: OpenTrafficAnalysis
+
+  OwnerTag:
+    Type: String
+    Description: Governance tag Owner (Student ID)
+    Default: '24110198'
+
+Resources:
+  DataLakeBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectTag
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Environment
+          Value: iac-test
+
+  TrafficGlueDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput:
+        Name: !Ref GlueDatabaseName
+        Description: !Sub 'Open Traffic Data Analysis database (${ProjectTag})'
+        LocationUri: !Sub 's3://${DataLakeBucket}/'
+
+  TrafficAthenaWorkGroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: !Ref AthenaWorkGroupName
+      Description: !Sub 'WorkGroup for ${ProjectTag} with S3 output, SSE-S3, and scan limit'
+      State: ENABLED
+      RecursiveDeleteOption: true
+      WorkGroupConfiguration:
+        EnforceWorkGroupConfiguration: true
+        PublishCloudWatchMetricsEnabled: true
+        BytesScannedCutoffPerQuery: !Ref BytesScannedCutoff
+        ResultConfiguration:
+          OutputLocation: !Sub 's3://${DataLakeBucket}/athena-results/'
+          EncryptionConfiguration:
+            EncryptionOption: SSE_S3
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectTag
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: ManagedBy
+          Value: CloudFormation
+        - Key: Environment
+          Value: iac-test
+
+Outputs:
+  CreatedBucketName:
+    Description: S3 Bucket created by CloudFormation
+    Value: !Ref DataLakeBucket
+  CreatedGlueDatabase:
+    Description: Glue Database created by CloudFormation
+    Value: !Ref TrafficGlueDatabase
+  CreatedAthenaWorkGroup:
+    Description: Athena WorkGroup created by CloudFormation
+    Value: !Ref TrafficAthenaWorkGroup
+  AthenaOutputLocation:
+    Description: Default S3 output prefix for Athena query results
+    Value: !Sub 's3://${DataLakeBucket}/athena-results/'
