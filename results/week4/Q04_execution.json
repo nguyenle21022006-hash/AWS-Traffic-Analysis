@@ -1,0 +1,42 @@
+﻿{
+    "QueryExecution":  {
+                           "QueryExecutionId":  "92c38677-e5d1-484f-9d11-2d48ab94a934",
+                           "Query":  "-- Xu huong theo 18 thang; khong gan nguyen nhan tuong quan neu chua co bang chung.\nSELECT year, month, SUM(trip_count) AS trip_count\nFROM traffic_analytics_db.agg_hourly_stats\nGROUP BY year, month\nORDER BY year, month",
+                           "StatementType":  "DML",
+                           "ResultConfiguration":  {
+                                                       "OutputLocation":  "s3://open-traffic-nyc-taxi-2026/athena-results/92c38677-e5d1-484f-9d11-2d48ab94a934.csv"
+                                                   },
+                           "ResultReuseConfiguration":  {
+                                                            "ResultReuseByAgeConfiguration":  {
+                                                                                                  "Enabled":  false
+                                                                                              }
+                                                        },
+                           "QueryExecutionContext":  {
+                                                         "Database":  "traffic_analytics_db",
+                                                         "Catalog":  "awsdatacatalog"
+                                                     },
+                           "Status":  {
+                                          "State":  "SUCCEEDED",
+                                          "SubmissionDateTime":  "2026-12-31T00:16:10.861000+07:00",
+                                          "CompletionDateTime":  "2026-12-31T00:16:11.481000+07:00"
+                                      },
+                           "Statistics":  {
+                                              "EngineExecutionTimeInMillis":  449,
+                                              "DataScannedInBytes":  54626,
+                                              "TotalExecutionTimeInMillis":  620,
+                                              "QueryQueueTimeInMillis":  110,
+                                              "ServicePreProcessingTimeInMillis":  36,
+                                              "QueryPlanningTimeInMillis":  70,
+                                              "ServiceProcessingTimeInMillis":  25,
+                                              "ResultReuseInformation":  {
+                                                                             "ReusedPreviousResult":  false
+                                                                         }
+                                          },
+                           "WorkGroup":  "primary",
+                           "EngineVersion":  {
+                                                 "SelectedEngineVersion":  "AUTO",
+                                                 "EffectiveEngineVersion":  "Athena engine version 3"
+                                             },
+                           "SubstatementType":  "SELECT"
+                       }
+}

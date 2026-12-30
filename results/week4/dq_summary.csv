@@ -1,0 +1,10 @@
+step_order,reason_code,description,row_count,pct_of_input
+0,R0_INPUT_RAW,Tong so dong CSV dau vao (raw),101246797,100.0
+1,R1_EXACT_DUPLICATE,Trung lap hoan toan tren 18 cot goc,13000,0.0128
+2,R2_INVALID_PICKUP_TS,tpep_pickup_datetime null hoac sai dinh dang,0,0.0
+3,R3_OUT_OF_RANGE_PICKUP,"pickup ngoai khoang [2019-01-01, 2020-07-01)",1135,0.0011
+4,R4_INVALID_DURATION,dropoff null hoac duration <= 0 / > 360 phut,341246,0.337
+5,R5_INVALID_DISTANCE,trip_distance null / <= 0 / > 200 dam,860673,0.8501
+6,R6_INVALID_SPEED,speed_kmh null / <= 0 / > 120 km/h,90973,0.0899
+7,R7_INVALID_ZONE_ID,PU/DO LocationID null hoac ngoai 1-263 (gom 264/265),1105562,1.0919
+8,KEPT_CURATED,So dong hop le giu lai tang curated/,98834208,97.6171

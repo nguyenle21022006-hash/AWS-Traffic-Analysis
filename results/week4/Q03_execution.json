@@ -1,0 +1,42 @@
+﻿{
+    "QueryExecution":  {
+                           "QueryExecutionId":  "1bf9bd94-bf33-4443-a540-84ea0de142f5",
+                           "Query":  "-- Trung binh so chuyen theo gio tren moi ngay co du lieu, khong dem lap ngay.\nWITH days AS (\n    SELECT is_weekend, COUNT(DISTINCT pickup_date) AS observed_days\n    FROM traffic_analytics_db.agg_hourly_stats GROUP BY is_weekend\n), totals AS (\n    SELECT is_weekend, pickup_hour, SUM(trip_count) AS trip_count\n    FROM traffic_analytics_db.agg_hourly_stats GROUP BY is_weekend, pickup_hour\n)\nSELECT d.is_weekend, h.pickup_hour, d.observed_days,\n       COALESCE(t.trip_count, 0) AS trip_count,\n       ROUND(CAST(COALESCE(t.trip_count, 0) AS DOUBLE) / d.observed_days, 2) AS avg_trips_per_day\nFROM days d\nCROSS JOIN UNNEST(sequence(0, 23)) AS h(pickup_hour)\nLEFT JOIN totals t ON d.is_weekend = t.is_weekend AND h.pickup_hour = t.pickup_hour\nORDER BY d.is_weekend, h.pickup_hour",
+                           "StatementType":  "DML",
+                           "ResultConfiguration":  {
+                                                       "OutputLocation":  "s3://open-traffic-nyc-taxi-2026/athena-results/1bf9bd94-bf33-4443-a540-84ea0de142f5.csv"
+                                                   },
+                           "ResultReuseConfiguration":  {
+                                                            "ResultReuseByAgeConfiguration":  {
+                                                                                                  "Enabled":  false
+                                                                                              }
+                                                        },
+                           "QueryExecutionContext":  {
+                                                         "Database":  "traffic_analytics_db",
+                                                         "Catalog":  "awsdatacatalog"
+                                                     },
+                           "Status":  {
+                                          "State":  "SUCCEEDED",
+                                          "SubmissionDateTime":  "2026-12-31T00:16:04.285000+07:00",
+                                          "CompletionDateTime":  "2026-12-31T00:16:05.426000+07:00"
+                                      },
+                           "Statistics":  {
+                                              "EngineExecutionTimeInMillis":  905,
+                                              "DataScannedInBytes":  89394,
+                                              "TotalExecutionTimeInMillis":  1141,
+                                              "QueryQueueTimeInMillis":  101,
+                                              "ServicePreProcessingTimeInMillis":  81,
+                                              "QueryPlanningTimeInMillis":  406,
+                                              "ServiceProcessingTimeInMillis":  54,
+                                              "ResultReuseInformation":  {
+                                                                             "ReusedPreviousResult":  false
+                                                                         }
+                                          },
+                           "WorkGroup":  "primary",
+                           "EngineVersion":  {
+                                                 "SelectedEngineVersion":  "AUTO",
+                                                 "EffectiveEngineVersion":  "Athena engine version 3"
+                                             },
+                           "SubstatementType":  "SELECT"
+                       }
+}

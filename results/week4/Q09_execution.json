@@ -1,0 +1,42 @@
+﻿{
+    "QueryExecution":  {
+                           "QueryExecutionId":  "9371503c-2f35-4a6d-8c39-9e6f40189032",
+                           "Query":  "-- Trung binh theo tung chuyen, khong lay AVG cua trung binh cac nhom.\nSELECT pickup_hour, SUM(trip_count) AS trip_count,\n       ROUND(SUM(sum_duration_minutes) / NULLIF(SUM(trip_count), 0), 3) AS avg_duration_minutes\nFROM traffic_analytics_db.agg_hourly_stats\nGROUP BY pickup_hour\nORDER BY pickup_hour",
+                           "StatementType":  "DML",
+                           "ResultConfiguration":  {
+                                                       "OutputLocation":  "s3://open-traffic-nyc-taxi-2026/athena-results/9371503c-2f35-4a6d-8c39-9e6f40189032.csv"
+                                                   },
+                           "ResultReuseConfiguration":  {
+                                                            "ResultReuseByAgeConfiguration":  {
+                                                                                                  "Enabled":  false
+                                                                                              }
+                                                        },
+                           "QueryExecutionContext":  {
+                                                         "Database":  "traffic_analytics_db",
+                                                         "Catalog":  "awsdatacatalog"
+                                                     },
+                           "Status":  {
+                                          "State":  "SUCCEEDED",
+                                          "SubmissionDateTime":  "2026-12-31T00:16:43.581000+07:00",
+                                          "CompletionDateTime":  "2026-12-31T00:16:44.157000+07:00"
+                                      },
+                           "Statistics":  {
+                                              "EngineExecutionTimeInMillis":  386,
+                                              "DataScannedInBytes":  165529,
+                                              "TotalExecutionTimeInMillis":  576,
+                                              "QueryQueueTimeInMillis":  102,
+                                              "ServicePreProcessingTimeInMillis":  56,
+                                              "QueryPlanningTimeInMillis":  66,
+                                              "ServiceProcessingTimeInMillis":  32,
+                                              "ResultReuseInformation":  {
+                                                                             "ReusedPreviousResult":  false
+                                                                         }
+                                          },
+                           "WorkGroup":  "primary",
+                           "EngineVersion":  {
+                                                 "SelectedEngineVersion":  "AUTO",
+                                                 "EffectiveEngineVersion":  "Athena engine version 3"
+                                             },
+                           "SubstatementType":  "SELECT"
+                       }
+}

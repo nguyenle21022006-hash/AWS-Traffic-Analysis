@@ -1,0 +1,53 @@
+﻿{
+    "QueryExecution": {
+        "QueryExecutionId": "4dff04b3-3a29-4981-aab5-5e0e990ad7c4",
+        "Query": "SELECT 'curated_trips' AS table_name,\n       COUNT(*) AS total_trips\nFROM traffic_analytics_db.curated_trips\n\nUNION ALL\n\nSELECT 'agg_hourly_stats', SUM(trip_count)\nFROM traffic_analytics_db.agg_hourly_stats\n\nUNION ALL\n\nSELECT 'agg_pickup_zone_stats', SUM(trip_count)\nFROM traffic_analytics_db.agg_pickup_zone_stats\n\nUNION ALL\n\nSELECT 'agg_dropoff_zone_stats', SUM(trip_count)\nFROM traffic_analytics_db.agg_dropoff_zone_stats\n\nUNION ALL\n\nSELECT 'agg_pickup_zone_hourly', SUM(trip_count)\nFROM traffic_analytics_db.agg_pickup_zone_hourly\n\nUNION ALL\n\nSELECT 'agg_od_hourly_stats', SUM(trip_count)\nFROM traffic_analytics_db.agg_od_hourly_stats\n\nORDER BY table_name",
+        "StatementType": "DML",
+        "ResultConfiguration": {
+            "OutputLocation": "s3://open-traffic-nyc-taxi-2026/athena-results/4dff04b3-3a29-4981-aab5-5e0e990ad7c4.csv",
+            "EncryptionConfiguration": {
+                "EncryptionOption": "SSE_S3"
+            },
+            "ExpectedBucketOwner": "373453164036",
+            "AclConfiguration": {
+                "S3AclOption": "BUCKET_OWNER_FULL_CONTROL"
+            }
+        },
+        "QueryExecutionContext": {
+            "Database": "traffic_analytics_db"
+        },
+        "Status": {
+            "State": "SUCCEEDED",
+            "SubmissionDateTime": "2026-12-30T23:32:23.830000+07:00",
+            "CompletionDateTime": "2026-12-30T23:32:26.202000+07:00"
+        },
+        "Statistics": {
+            "EngineExecutionTimeInMillis": 2188,
+            "DataScannedInBytes": 4627287,
+            "TotalExecutionTimeInMillis": 2372,
+            "QueryQueueTimeInMillis": 100,
+            "ServicePreProcessingTimeInMillis": 59,
+            "QueryPlanningTimeInMillis": 1215,
+            "ServiceProcessingTimeInMillis": 25,
+            "DpuCount": 1.0,
+            "DpuConsumedInMillis": 1140
+        },
+        "WorkGroup": "traffic-analytics-wg",
+        "EngineVersion": {
+            "SelectedEngineVersion": "DuckDB",
+            "EffectiveEngineVersion": "DuckDB"
+        },
+        "SubstatementType": "SELECT",
+        "EngineConfiguration": {
+            "Classifications": [
+                {
+                    "Name": "athena-execution-properties",
+                    "Properties": {
+                        "max-dpu-count": "124",
+                        "min-dpu-count": "0.25"
+                    }
+                }
+            ]
+        }
+    }
+}

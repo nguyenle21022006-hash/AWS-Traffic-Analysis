@@ -1,0 +1,41 @@
+﻿{
+    "QueryExecution":  {
+                           "QueryExecutionId":  "6ff19fa4-45d3-4748-89e9-72d8bde8a1ca",
+                           "Query":  "-- So chuyen theo thu; Spark day_of_week: 1=CN, 2=Thu 2, ..., 7=Thu 7.\n-- So sanh trung binh tren so ngay co du lieu cua tung thu.\nSELECT day_of_week, day_name,\n       COUNT(DISTINCT pickup_date) AS observed_days,\n       SUM(trip_count) AS trip_count,\n       ROUND(CAST(SUM(trip_count) AS DOUBLE) / COUNT(DISTINCT pickup_date), 2) AS avg_trips_per_day\nFROM traffic_analytics_db.agg_hourly_stats\nGROUP BY day_of_week, day_name\nORDER BY CASE WHEN day_of_week = 1 THEN 8 ELSE day_of_week END",
+                           "StatementType":  "DML",
+                           "ResultConfiguration":  {
+                                                       "OutputLocation":  "s3://open-traffic-nyc-taxi-2026/athena-results/6ff19fa4-45d3-4748-89e9-72d8bde8a1ca.csv"
+                                                   },
+                           "ResultReuseConfiguration":  {
+                                                            "ResultReuseByAgeConfiguration":  {
+                                                                                                  "Enabled":  false
+                                                                                              }
+                                                        },
+                           "QueryExecutionContext":  {
+                                                         "Database":  "traffic_analytics_db",
+                                                         "Catalog":  "awsdatacatalog"
+                                                     },
+                           "Status":  {
+                                          "State":  "SUCCEEDED",
+                                          "SubmissionDateTime":  "2026-12-31T00:15:54.211000+07:00",
+                                          "CompletionDateTime":  "2026-12-31T00:15:55.314000+07:00"
+                                      },
+                           "Statistics":  {
+                                              "EngineExecutionTimeInMillis":  942,
+                                              "DataScannedInBytes":  87609,
+                                              "TotalExecutionTimeInMillis":  1103,
+                                              "QueryQueueTimeInMillis":  63,
+                                              "ServicePreProcessingTimeInMillis":  78,
+                                              "ServiceProcessingTimeInMillis":  20,
+                                              "ResultReuseInformation":  {
+                                                                             "ReusedPreviousResult":  false
+                                                                         }
+                                          },
+                           "WorkGroup":  "primary",
+                           "EngineVersion":  {
+                                                 "SelectedEngineVersion":  "AUTO",
+                                                 "EffectiveEngineVersion":  "Athena engine version 3"
+                                             },
+                           "SubstatementType":  "SELECT"
+                       }
+}

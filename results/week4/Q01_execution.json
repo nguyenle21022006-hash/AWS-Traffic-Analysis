@@ -1,0 +1,42 @@
+﻿{
+    "QueryExecution":  {
+                           "QueryExecutionId":  "4cc65c5b-acb7-457a-b094-747019cc12cb",
+                           "Query":  "-- Luot chuyen theo gio don, gio dia phuong NYC.\nSELECT pickup_hour, SUM(trip_count) AS trip_count\nFROM traffic_analytics_db.agg_hourly_stats\nGROUP BY pickup_hour\nORDER BY pickup_hour",
+                           "StatementType":  "DML",
+                           "ResultConfiguration":  {
+                                                       "OutputLocation":  "s3://open-traffic-nyc-taxi-2026/athena-results/4cc65c5b-acb7-457a-b094-747019cc12cb.csv"
+                                                   },
+                           "ResultReuseConfiguration":  {
+                                                            "ResultReuseByAgeConfiguration":  {
+                                                                                                  "Enabled":  false
+                                                                                              }
+                                                        },
+                           "QueryExecutionContext":  {
+                                                         "Database":  "traffic_analytics_db",
+                                                         "Catalog":  "awsdatacatalog"
+                                                     },
+                           "Status":  {
+                                          "State":  "SUCCEEDED",
+                                          "SubmissionDateTime":  "2026-12-31T00:15:42.735000+07:00",
+                                          "CompletionDateTime":  "2026-12-31T00:15:43.598000+07:00"
+                                      },
+                           "Statistics":  {
+                                              "EngineExecutionTimeInMillis":  686,
+                                              "DataScannedInBytes":  60355,
+                                              "TotalExecutionTimeInMillis":  863,
+                                              "QueryQueueTimeInMillis":  91,
+                                              "ServicePreProcessingTimeInMillis":  57,
+                                              "QueryPlanningTimeInMillis":  64,
+                                              "ServiceProcessingTimeInMillis":  29,
+                                              "ResultReuseInformation":  {
+                                                                             "ReusedPreviousResult":  false
+                                                                         }
+                                          },
+                           "WorkGroup":  "primary",
+                           "EngineVersion":  {
+                                                 "SelectedEngineVersion":  "AUTO",
+                                                 "EffectiveEngineVersion":  "Athena engine version 3"
+                                             },
+                           "SubstatementType":  "SELECT"
+                       }
+}

@@ -1,0 +1,53 @@
+﻿{
+    "QueryExecution": {
+        "QueryExecutionId": "3cbeaa7a-ac87-4670-bdd7-a16988e4fe21",
+        "Query": "SELECT\n    year,\n    month,\n    COUNT(*) AS total_trips,\n    MIN(pickup_date) AS first_date,\n    MAX(pickup_date) AS last_date\nFROM traffic_analytics_db.curated_trips\nGROUP BY year, month\nORDER BY year, month",
+        "StatementType": "DML",
+        "ResultConfiguration": {
+            "OutputLocation": "s3://open-traffic-nyc-taxi-2026/athena-results/3cbeaa7a-ac87-4670-bdd7-a16988e4fe21.csv",
+            "EncryptionConfiguration": {
+                "EncryptionOption": "SSE_S3"
+            },
+            "ExpectedBucketOwner": "373453164036",
+            "AclConfiguration": {
+                "S3AclOption": "BUCKET_OWNER_FULL_CONTROL"
+            }
+        },
+        "QueryExecutionContext": {
+            "Database": "traffic_analytics_db"
+        },
+        "Status": {
+            "State": "SUCCEEDED",
+            "SubmissionDateTime": "2026-12-30T23:25:30.228000+07:00",
+            "CompletionDateTime": "2026-12-30T23:25:32.024000+07:00"
+        },
+        "Statistics": {
+            "EngineExecutionTimeInMillis": 1591,
+            "DataScannedInBytes": 2431174,
+            "TotalExecutionTimeInMillis": 1796,
+            "QueryQueueTimeInMillis": 121,
+            "ServicePreProcessingTimeInMillis": 60,
+            "QueryPlanningTimeInMillis": 725,
+            "ServiceProcessingTimeInMillis": 24,
+            "DpuCount": 1.0,
+            "DpuConsumedInMillis": 844
+        },
+        "WorkGroup": "traffic-analytics-wg",
+        "EngineVersion": {
+            "SelectedEngineVersion": "DuckDB",
+            "EffectiveEngineVersion": "DuckDB"
+        },
+        "SubstatementType": "SELECT",
+        "EngineConfiguration": {
+            "Classifications": [
+                {
+                    "Name": "athena-execution-properties",
+                    "Properties": {
+                        "max-dpu-count": "124",
+                        "min-dpu-count": "0.25"
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,53 @@
+{
+    "QueryExecution": {
+        "QueryExecutionId": "c9b048f1-3bce-42d9-8b10-4490fb06cd85",
+        "Query": "SELECT COUNT(*) AS total_curated_rows\nFROM traffic_analytics_db.curated_trips;",
+        "StatementType": "DML",
+        "ResultConfiguration": {
+            "OutputLocation": "s3://open-traffic-nyc-taxi-2026/athena-results/c9b048f1-3bce-42d9-8b10-4490fb06cd85.csv",
+            "EncryptionConfiguration": {
+                "EncryptionOption": "SSE_S3"
+            },
+            "ExpectedBucketOwner": "373453164036",
+            "AclConfiguration": {
+                "S3AclOption": "BUCKET_OWNER_FULL_CONTROL"
+            }
+        },
+        "QueryExecutionContext": {
+            "Database": "traffic_analytics_db"
+        },
+        "Status": {
+            "State": "SUCCEEDED",
+            "SubmissionDateTime": "2026-12-30T22:53:05.849000+07:00",
+            "CompletionDateTime": "2026-12-30T22:53:07.577000+07:00"
+        },
+        "Statistics": {
+            "EngineExecutionTimeInMillis": 1514,
+            "DataScannedInBytes": 0,
+            "TotalExecutionTimeInMillis": 1728,
+            "QueryQueueTimeInMillis": 127,
+            "ServicePreProcessingTimeInMillis": 63,
+            "QueryPlanningTimeInMillis": 661,
+            "ServiceProcessingTimeInMillis": 24,
+            "DpuCount": 1.0,
+            "DpuConsumedInMillis": 805
+        },
+        "WorkGroup": "traffic-analytics-wg",
+        "EngineVersion": {
+            "SelectedEngineVersion": "DuckDB",
+            "EffectiveEngineVersion": "DuckDB"
+        },
+        "SubstatementType": "SELECT",
+        "EngineConfiguration": {
+            "Classifications": [
+                {
+                    "Name": "athena-execution-properties",
+                    "Properties": {
+                        "max-dpu-count": "124",
+                        "min-dpu-count": "0.25"
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,11 @@
+﻿ID,TestCase,Expected,Actual,Status,Evidence
+TC01,Raw data size,At least 5 GB,9358913432 bytes,PASS,evidence/week4/W4_01_Raw_Size.png
+TC02,EMR configuration,"m4.large; Spark; LabRole; LabInstanceProfile","3 m4.large; 6 vCPU; Spark; EMR_DefaultRole; EMR_EC2_DefaultRole",PARTIAL,evidence/week2/W2_03_EMR_Config_Summary.png
+TC03,Full Spark ETL,Process all 18 months,Full ETL step COMPLETED,PASS,evidence/week2/W2_05_Test_Completed.png
+TC04,Data quality reconciliation,Raw equals kept plus removed,101246797 = 98834208 + 2412589,PASS,evidence/week4/W4_08_Data_Quality_Reconciliation.png; evidence/week4/W4_09_Athena_Count_Validation.png
+TC05,Parquet validation,Readable Parquet data,98834208 rows readable by Athena,PASS,evidence/week4/W4_14_Glue_Parquet_Format.png
+TC06,Glue schema and partitions,Correct schema and 18 partitions,23 data columns and 2 partition keys; 18 partitions,PASS,evidence/week4/W4_10_Glue_Schema.png; evidence/week4/W4_13_Partition_Validation.png
+TC07,Athena SQL validation,At least 10 successful queries,10 of 10 passed with zero different rows,PASS,evidence/week4/W4_17_Q01_Q10_Regression_Performance.png
+TC08,Visualization validation,8 charts and 2 tables,8 of 8 charts and 2 of 2 tables passed,PASS,evidence/week4/W4_20_Visualization_Validation.png
+TC09,Security and tagging,Private encrypted S3 and compliant IAM and tags,S3 public access blocked; AES256; Project and Owner tags present; IAM compliance pending,PARTIAL,evidence/week3/W3_07_Security_Audit_CLI.png
+TC10,Cleanup and query availability,EMR terminated and no unnecessary resources; Athena operational,2 EMR clusters terminated; Athena 10 of 10 passed; other resources pending verification,PARTIAL,evidence/week2/W2_10_EMR_Terminated.png; evidence/week4/W4_17_Q01_Q10_Regression_Performance.png

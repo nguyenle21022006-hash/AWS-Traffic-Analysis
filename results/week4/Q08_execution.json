@@ -1,0 +1,42 @@
+﻿{
+    "QueryExecution":  {
+                           "QueryExecutionId":  "5113ad2a-d11a-4504-88e0-34fdb195afa6",
+                           "Query":  "-- Heatmap 10 vung don pho bien nhat x 24 gio.\nWITH top_zones AS (\n    SELECT pulocationid, pu_borough, pu_zone, SUM(trip_count) AS zone_total\n    FROM traffic_analytics_db.agg_pickup_zone_hourly\n    GROUP BY pulocationid, pu_borough, pu_zone\n    ORDER BY zone_total DESC, pulocationid LIMIT 10\n), hourly AS (\n    SELECT pulocationid, pu_borough, pu_zone, pickup_hour, SUM(trip_count) AS trip_count\n    FROM traffic_analytics_db.agg_pickup_zone_hourly\n    GROUP BY pulocationid, pu_borough, pu_zone, pickup_hour\n)\nSELECT z.pulocationid, z.pu_borough, z.pu_zone, z.zone_total, h.pickup_hour,\n       COALESCE(a.trip_count, 0) AS trip_count\nFROM top_zones z\nCROSS JOIN UNNEST(sequence(0, 23)) AS h(pickup_hour)\nLEFT JOIN hourly a ON z.pulocationid = a.pulocationid AND z.pu_borough = a.pu_borough\n    AND z.pu_zone = a.pu_zone AND h.pickup_hour = a.pickup_hour\nORDER BY z.zone_total DESC, z.pulocationid, h.pickup_hour",
+                           "StatementType":  "DML",
+                           "ResultConfiguration":  {
+                                                       "OutputLocation":  "s3://open-traffic-nyc-taxi-2026/athena-results/5113ad2a-d11a-4504-88e0-34fdb195afa6.csv"
+                                                   },
+                           "ResultReuseConfiguration":  {
+                                                            "ResultReuseByAgeConfiguration":  {
+                                                                                                  "Enabled":  false
+                                                                                              }
+                                                        },
+                           "QueryExecutionContext":  {
+                                                         "Database":  "traffic_analytics_db",
+                                                         "Catalog":  "awsdatacatalog"
+                                                     },
+                           "Status":  {
+                                          "State":  "SUCCEEDED",
+                                          "SubmissionDateTime":  "2026-12-31T00:16:36.901000+07:00",
+                                          "CompletionDateTime":  "2026-12-31T00:16:37.702000+07:00"
+                                      },
+                           "Statistics":  {
+                                              "EngineExecutionTimeInMillis":  522,
+                                              "DataScannedInBytes":  996622,
+                                              "TotalExecutionTimeInMillis":  801,
+                                              "QueryQueueTimeInMillis":  100,
+                                              "ServicePreProcessingTimeInMillis":  161,
+                                              "QueryPlanningTimeInMillis":  89,
+                                              "ServiceProcessingTimeInMillis":  18,
+                                              "ResultReuseInformation":  {
+                                                                             "ReusedPreviousResult":  false
+                                                                         }
+                                          },
+                           "WorkGroup":  "primary",
+                           "EngineVersion":  {
+                                                 "SelectedEngineVersion":  "AUTO",
+                                                 "EffectiveEngineVersion":  "Athena engine version 3"
+                                             },
+                           "SubstatementType":  "SELECT"
+                       }
+}

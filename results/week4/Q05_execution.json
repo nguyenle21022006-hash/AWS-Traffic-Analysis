@@ -1,0 +1,42 @@
+﻿{
+    "QueryExecution":  {
+                           "QueryExecutionId":  "99eea11a-99ee-4e79-8a64-70f51a93a5d8",
+                           "Query":  "-- Top 10 diem don theo ID; ten vung da duoc Spark JOIN.\nSELECT pulocationid, pu_borough, pu_zone, SUM(trip_count) AS trip_count\nFROM traffic_analytics_db.agg_pickup_zone_stats\nGROUP BY pulocationid, pu_borough, pu_zone\nORDER BY trip_count DESC, pulocationid\nLIMIT 10",
+                           "StatementType":  "DML",
+                           "ResultConfiguration":  {
+                                                       "OutputLocation":  "s3://open-traffic-nyc-taxi-2026/athena-results/99eea11a-99ee-4e79-8a64-70f51a93a5d8.csv"
+                                                   },
+                           "ResultReuseConfiguration":  {
+                                                            "ResultReuseByAgeConfiguration":  {
+                                                                                                  "Enabled":  false
+                                                                                              }
+                                                        },
+                           "QueryExecutionContext":  {
+                                                         "Database":  "traffic_analytics_db",
+                                                         "Catalog":  "awsdatacatalog"
+                                                     },
+                           "Status":  {
+                                          "State":  "SUCCEEDED",
+                                          "SubmissionDateTime":  "2026-12-31T00:16:17.502000+07:00",
+                                          "CompletionDateTime":  "2026-12-31T00:16:18.140000+07:00"
+                                      },
+                           "Statistics":  {
+                                              "EngineExecutionTimeInMillis":  424,
+                                              "DataScannedInBytes":  33931,
+                                              "TotalExecutionTimeInMillis":  638,
+                                              "QueryQueueTimeInMillis":  123,
+                                              "ServicePreProcessingTimeInMillis":  71,
+                                              "QueryPlanningTimeInMillis":  62,
+                                              "ServiceProcessingTimeInMillis":  20,
+                                              "ResultReuseInformation":  {
+                                                                             "ReusedPreviousResult":  false
+                                                                         }
+                                          },
+                           "WorkGroup":  "primary",
+                           "EngineVersion":  {
+                                                 "SelectedEngineVersion":  "AUTO",
+                                                 "EffectiveEngineVersion":  "Athena engine version 3"
+                                             },
+                           "SubstatementType":  "SELECT"
+                       }
+}
