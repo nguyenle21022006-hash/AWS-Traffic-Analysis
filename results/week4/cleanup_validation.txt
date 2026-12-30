@@ -1,0 +1,43 @@
+==========================================================================
+WEEK 4 (TV1) TC10 - DUAL-REGION RESOURCE CLEANUP VALIDATION
+UTC Timestamp : 2026-12-30 19:28:31 UTC
+AWS Account   : 373453164036
+==========================================================================
+
+===== REGION: us-east-1 =====
+--- Active EMR Clusters ---
+[]
+--- EC2 Instances (pending/running/stopping/stopped/shutting-down) ---
+[]
+--- EBS Volumes ---
+[]
+--- CloudFormation Stacks (excluding DELETE_COMPLETE) ---
+[
+    [
+        "c240753a6036346l19058749t1w373453164036",
+        "CREATE_COMPLETE"
+    ],
+    [
+        "c225879a5699786l16696266t1w373453164036",
+        "DELETE_FAILED"
+    ]
+]
+--- Glue Crawlers ---
+[]
+
+===== REGION: us-west-2 =====
+--- Active EMR Clusters ---
+[]
+--- EC2 Instances (pending/running/stopping/stopped/shutting-down) ---
+[]
+--- EBS Volumes ---
+[]
+--- CloudFormation Stacks (excluding DELETE_COMPLETE) ---
+[]
+--- Glue Crawlers ---
+[]
+
+==========================================================================
+CLEANUP VALIDATION COMPLETE -> Saved to cleanup_validation.txt
+NOTE: AccessDenied means UNVERIFIED (do NOT report as 'no resources').
+==========================================================================

@@ -1,0 +1,115 @@
+==========================================================================
+WEEK 4 (TV1) TC02 & TC09 - IAM ROLES & ACTUAL EMR CLUSTER VALIDATION
+UTC Timestamp   : 2026-12-30 19:16:37 UTC
+Region          : us-east-1
+EMR Cluster ID  : j-030773234EWTY0RNWMZC
+==========================================================================
+
+[1] CALLER IDENTITY (Account ID & Session)
+{
+    "UserId": "AROAVN44LBYCIFT5HBOHJ:user5724592=24110198@student.hcmute.edu.vn",
+    "Account": "373453164036",
+    "Arn": "arn:aws:sts::373453164036:assumed-role/voclabs/user5724592=24110198@student.hcmute.edu.vn"
+}
+
+[2] IAM ROLE CHECK: EMR_DefaultRole
+{
+    "RoleName": "EMR_DefaultRole",
+    "Arn": "arn:aws:iam::373453164036:role/EMR_DefaultRole",
+    "CreateDate": "2026-06-08T16:37:35+00:00",
+    "Description": null
+}
+
+[3] IAM ROLE CHECK: LabRole
+{
+    "RoleName": "LabRole",
+    "Arn": "arn:aws:iam::373453164036:role/LabRole",
+    "CreateDate": "2026-12-10T15:49:54+00:00",
+    "Description": ""
+}
+
+[4] IAM INSTANCE PROFILE CHECK: EMR_EC2_DefaultRole
+{
+    "Name": "EMR_EC2_DefaultRole",
+    "Arn": "arn:aws:iam::373453164036:instance-profile/EMR_EC2_DefaultRole",
+    "CreateDate": "2026-06-08T16:37:34+00:00",
+    "Roles": [
+        "EMR_EC2_DefaultRole"
+    ]
+}
+
+[5] IAM INSTANCE PROFILE CHECK: LabInstanceProfile
+{
+    "Name": "LabInstanceProfile",
+    "Arn": "arn:aws:iam::373453164036:instance-profile/LabInstanceProfile",
+    "CreateDate": "2026-12-10T15:50:13+00:00",
+    "Roles": [
+        "LabRole"
+    ]
+}
+
+[6] ACTUAL WEEK 2 EMR CLUSTER METADATA (j-030773234EWTY0RNWMZC)
+{
+    "Id": "j-030773234EWTY0RNWMZC",
+    "Name": "traffic-emr-w2-etl",
+    "State": "TERMINATED",
+    "Release": "emr-spark-8.0.0",
+    "ServiceRole": "arn:aws:iam::373453164036:role/EMR_DefaultRole",
+    "InstanceProfile": "EMR_EC2_DefaultRole",
+    "EbsRootVolumeSizeGiB": null,
+    "Created": "2026-12-18T04:21:42.779000+00:00",
+    "Ended": "2026-12-18T08:18:30.616000+00:00",
+    "Tags": [
+        {
+            "Key": "Project",
+            "Value": "OpenTrafficAnalysis"
+        },
+        {
+            "Key": "Owner",
+            "Value": "TranTienDat_24110198"
+        }
+    ]
+}
+
+[7] ACTUAL WEEK 2 EMR INSTANCES & ATTACHED EBS METADATA (j-030773234EWTY0RNWMZC)
+[
+    {
+        "Ec2Id": "i-0595a2c5fc17f93ef",
+        "InstanceType": "m4.large",
+        "State": "TERMINATED",
+        "EbsVolumes": [
+            {
+                "Device": "/dev/sdb",
+                "VolumeId": "vol-0f40c622a6772220b"
+            }
+        ]
+    },
+    {
+        "Ec2Id": "i-0553099d4ee493338",
+        "InstanceType": "m4.large",
+        "State": "TERMINATED",
+        "EbsVolumes": [
+            {
+                "Device": "/dev/sdb",
+                "VolumeId": "vol-0814f067e57681675"
+            }
+        ]
+    },
+    {
+        "Ec2Id": "i-071cc66015394e40d",
+        "InstanceType": "m4.large",
+        "State": "TERMINATED",
+        "EbsVolumes": [
+            {
+                "Device": "/dev/sdb",
+                "VolumeId": "vol-03d37c52e658d7224"
+            }
+        ]
+    }
+]
+
+==========================================================================
+SAVED TO: iam_emr_validation.txt
+REMINDER: Cross-check actual EBS volume size/type (gp2/gp3, <=100 GB)
+          with Week 2 screenshots W2_03 / W2_04 or EMR Console -> Instances.
+==========================================================================

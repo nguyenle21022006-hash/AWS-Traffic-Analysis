@@ -1,0 +1,212 @@
+==========================================================================
+WEEK 4 (TV1) END-TO-END INFRASTRUCTURE & REDEPLOYMENT TEST REPORT
+UTC Timestamp   : 2026-12-30 18:48:47 UTC
+Region          : us-east-1
+Bucket          : open-traffic-nyc-taxi-2026
+Glue Database   : traffic_analytics_db
+EMR Cluster ID  : j-030773234EWTY0RNWMZC
+RUN_CFN_DEPLOY  : true
+==========================================================================
+
+[IDENTITY] AWS Account & Session Role
+----------------------------------------------------------------------------------------------------------
+|                                            GetCallerIdentity                                           |
++---------+----------------------------------------------------------------------------------------------+
+|  Account|  373453164036                                                                                |
+|  Arn    |  arn:aws:sts::373453164036:assumed-role/voclabs/user5724592=24110198@student.hcmute.edu.vn   |
+|  UserId |  AROAVN44LBYCIFT5HBOHJ:user5724592=24110198@student.hcmute.edu.vn                            |
++---------+----------------------------------------------------------------------------------------------+
+
+[TC01] RAW DATASET ON S3 >= 5 GB (5,000,000,000 bytes)
+
+Total Objects: 19
+   Total Size: 9358913432
+-> TC01 RESULT: PASS (raw_bytes=9358913432 >= 5,000,000,000)
+
+[TC02 & TC03] EMR CLUSTER CONFIG (m4.large, 1P+2C, EBS<=100GiB) & FULL ETL STEPS
+{
+    "Id": "j-030773234EWTY0RNWMZC",
+    "Name": "traffic-emr-w2-etl",
+    "State": "TERMINATED",
+    "Release": "emr-spark-8.0.0",
+    "LogUri": "s3n://open-traffic-nyc-taxi-2026/logs/",
+    "EbsRootGiB": null,
+    "ServiceRole": "arn:aws:iam::373453164036:role/EMR_DefaultRole",
+    "Tags": [
+        {
+            "Key": "Project",
+            "Value": "OpenTrafficAnalysis"
+        },
+        {
+            "Key": "Owner",
+            "Value": "TranTienDat_24110198"
+        }
+    ]
+}
+[
+    {
+        "Ec2Id": "i-0595a2c5fc17f93ef",
+        "Type": "m4.large",
+        "State": "TERMINATED"
+    },
+    {
+        "Ec2Id": "i-0553099d4ee493338",
+        "Type": "m4.large",
+        "State": "TERMINATED"
+    },
+    {
+        "Ec2Id": "i-071cc66015394e40d",
+        "Type": "m4.large",
+        "State": "TERMINATED"
+    }
+]
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                  ListSteps                                                                  |
++-----------------------------------+-----------------------------+------------------------------------+------------+-------------------------+
+|                End                |            Name             |               Start                |   State    |         StepId          |
++-----------------------------------+-----------------------------+------------------------------------+------------+-------------------------+
+|  2026-12-18T07:51:37.200000+00:00 |  W2-Step2-Full-ETL-18Months |  2026-12-18T07:31:36.742000+00:00  |  COMPLETED |  s-0120736HUJC0FHBXEVL  |
+|  2026-12-18T07:25:28.551000+00:00 |  W2-Step1-Test-1Month       |  2026-12-18T07:21:39.777000+00:00  |  COMPLETED |  s-03004753PGX5HCZ2S9LD |
++-----------------------------------+-----------------------------+------------------------------------+------------+-------------------------+
+
+[TC05] PARQUET OUTPUTS ON S3 (curated/ & agg/) & STORAGE REDUCTION CHECK
+  raw/             -> Total Objects: 19    Total Size: 9358913432 
+  lookup/          -> Total Objects: 2    Total Size: 12322 
+  curated/trips/   -> Total Objects: 55    Total Size: 2962939312 
+  agg/             -> Total Objects: 26    Total Size: 81813290 
+  scripts/         -> Total Objects: 3    Total Size: 19278 
+  logs/            -> Total Objects: 474    Total Size: 6595734 
+  athena-results/  -> Total Objects: 87    Total Size: 65178 
+
+[TC06] GLUE DATA CATALOG (7 TABLES + 18 PARTITIONS ON curated_trips)
+-------------------------------------------------------------------------------------------------
+|                                           GetTables                                           |
++---------+----------------------------------------------------------+--------------------------+
+| Format  |                        Location                          |          Table           |
++---------+----------------------------------------------------------+--------------------------+
+|  parquet|  s3://open-traffic-nyc-taxi-2026/agg/dq_summary          |  agg_dq_summary          |
+|  parquet|  s3://open-traffic-nyc-taxi-2026/agg/dropoff_zone_stats  |  agg_dropoff_zone_stats  |
+|  parquet|  s3://open-traffic-nyc-taxi-2026/agg/hourly_stats        |  agg_hourly_stats        |
+|  parquet|  s3://open-traffic-nyc-taxi-2026/agg/od_hourly_stats     |  agg_od_hourly_stats     |
+|  parquet|  s3://open-traffic-nyc-taxi-2026/agg/pickup_zone_hourly  |  agg_pickup_zone_hourly  |
+|  parquet|  s3://open-traffic-nyc-taxi-2026/agg/pickup_zone_stats   |  agg_pickup_zone_stats   |
+|  parquet|  s3://open-traffic-nyc-taxi-2026/curated/trips           |  curated_trips           |
++---------+----------------------------------------------------------+--------------------------+
+  curated_trips registered partitions: 18 (expected: 18)
+-> TC06 RESULT: PASS
+
+[TC09] SECURITY, ENCRYPTION, PUBLIC ACCESS BLOCK & GOVERNANCE TAGS
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": false,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+---------------------------------------
+|          GetBucketTagging           |
++-------------------------------------+
+||              TagSet               ||
+|+----------+------------------------+|
+||    Key   |         Value          ||
+|+----------+------------------------+|
+||  Project |  OpenTrafficAnalysis   ||
+||  Owner   |  TranTienDat_24110198  ||
+|+----------+------------------------+|
+
+[TC10] EMR TERMINATED & ATHENA QUERIES PARQUET INDEPENDENTLY
+  Active EMR Clusters count: 0 (expected: 0)
+  Athena Independent Smoke Query ID: 060eb4fa-0664-4367-b18f-42e0948cd2de
+------------------------------------------------------
+|                  GetQueryExecution                 |
++----------+----------------+-------------+----------+
+| EngineMs | ScannedBytes   |    State    | TotalMs  |
++----------+----------------+-------------+----------+
+|  1182    |  0             |  SUCCEEDED  |  1403    |
++----------+----------------+-------------+----------+
+  Athena COUNT(*) result: 98834208 (expected: 98834208)
+-> TC10 RESULT: PASS (EMR=0 active, Athena independent count=98,834,208)
+
+[REDEPLOY-1] CLI PIPELINE SCRIPT DRY-RUN & GUARDRAIL VERIFICATION
+--- Running: bash emr_pipeline_cli.sh create-cluster (DRY_RUN=true) ---
+[INFO] Region=us-east-1 | Bucket=open-traffic-nyc-taxi-2026 | Subnet=subnet-07ff21bfd837d1d6c | Release=emr-spark-8.0.0
+[INFO] Roles: Service=EMR_DefaultRole | InstanceProfile=EMR_EC2_DefaultRole
+[INFO] Nodes: 1 Primary + 2 Core (m4.large) = 3 instances
+[INFO] EBS  : (15 root + 18 gp3 data) x 3 = 99 GiB
+[DRY_RUN] aws emr create-cluster     --name 'traffic-emr-pipeline'     --region 'us-east-1'     --release-label 'emr-spark-8.0.0'     --applications Name=Spark     --ebs-root-volume-size 15     --instance-groups '[{"InstanceGroupType":"MASTER","InstanceCount":1,"InstanceType":"m4.large","EbsConfiguration":{"EbsBlockDeviceConfigs":[{"VolumeSpecification":{"VolumeType":"gp3","SizeInGB":18},"VolumesPerInstance":1}]}},{"InstanceGroupType":"CORE","InstanceCount":2,"InstanceType":"m4.large","EbsConfiguration":{"EbsBlockDeviceConfigs":[{"VolumeSpecification":{"VolumeType":"gp3","SizeInGB":18},"VolumesPerInstance":1}]}}]'     --ec2-attributes 'SubnetId=subnet-07ff21bfd837d1d6c,InstanceProfile=EMR_EC2_DefaultRole'     --service-role 'EMR_DefaultRole'     --log-uri 's3://open-traffic-nyc-taxi-2026/logs/'     --tags 'Project=OpenTrafficAnalysis' 'Owner=24110198'
+--- Testing Guardrail: EBS_DATA_GB=32 (expect rejection > 100 GiB) ---
+[INFO] Region=us-east-1 | Bucket=open-traffic-nyc-taxi-2026 | Subnet=subnet-07ff21bfd837d1d6c | Release=emr-spark-8.0.0
+[INFO] Roles: Service=EMR_DefaultRole | InstanceProfile=EMR_EC2_DefaultRole
+[INFO] Nodes: 1 Primary + 2 Core (m4.large) = 3 instances
+[INFO] EBS  : (15 root + 32 gp3 data) x 3 = 141 GiB
+[ERROR] Total EBS (141 GiB) exceeds Learner Lab cap (100 GiB).
+-> GUARDRAIL TEST: PASS (correctly rejected > 100 GiB EBS)
+
+[REDEPLOY-2] CLOUDFORMATION TEMPLATE VALIDATION & LIVE REDEPLOY TEST
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                                                                                                             ValidateTemplate                                                                                                                                                              |
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|  Description|  Open Traffic Data Analysis - Week 3 IaC Foundation (S3 Data Lake, Glue Data Catalog, and Athena WorkGroup). Strictly complies with AWS Academy Learner Lab: creates NO IAM Users or IAM Roles. Deploy with a separate test BucketName/DatabaseName/WorkGroupName to avoid colliding with production Week 1-2 resources.
+   |
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+||                                                                                                                                                               Parameters                                                                                                                                                                ||
+|+----------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------------------------------------------+|
+||                                         DefaultValue                                         |                                                                           Description                                                                           |       NoEcho        |                  ParameterKey                    ||
+|+----------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------------------------------------------+|
+||  open-traffic-nyc-taxi-iac-test-24110198                                                     |  Globally unique S3 bucket name for the test/recreated stack                                                                                                    |  False              |  BucketName                                      ||
+||  OpenTrafficAnalysis                                                                         |  Governance tag Project                                                                                                                                         |  False              |  ProjectTag                                      ||
+||  traffic_analytics_iac_test_db                                                               |  AWS Glue Data Catalog database name                                                                                                                            |  False              |  GlueDatabaseName                                ||
+||  traffic-wg-iac-test                                                                         |  Amazon Athena WorkGroup name                                                                                                                                   |  False              |  AthenaWorkGroupName                             ||
+||  24110198                                                                                    |  Governance tag Owner (Student ID)                                                                                                                              |  False              |  OwnerTag                                        ||
+||  10737418240                                                                                 |  Maximum bytes scanned per Athena query (default 10 GiB = 10737418240)                                                                                          |  False              |  BytesScannedCutoff                              ||
+|+----------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------------------------------------------+|
+--- Creating temporary stack traffic-w4-redeploy-test ---
+{
+    "StackId": "arn:aws:cloudformation:us-east-1:373453164036:stack/traffic-w4-redeploy-test/b46532d0-0481-11f2-b430-0e8eb6d64d79",
+    "OperationId": "b4669260-0481-11f2-b430-0e8eb6d64d79"
+}
+--- Waiting for stack-create-complete ---
+-> CFN CREATE: PASS (CREATE_COMPLETE)
+-------------------------------------------------------------------------------------------------------------------------------------------
+|                                                             DescribeStacks                                                              |
++----------------------------------------------------+-------------------------+----------------------------------------------------------+
+|                     Description                    |        OutputKey        |                       OutputValue                        |
++----------------------------------------------------+-------------------------+----------------------------------------------------------+
+|  S3 Bucket created by CloudFormation               |  CreatedBucketName      |  open-traffic-w4-redeploy-24110198                       |
+|  Default S3 output prefix for Athena query results |  AthenaOutputLocation   |  s3://open-traffic-w4-redeploy-24110198/athena-results/  |
+|  Athena WorkGroup created by CloudFormation        |  CreatedAthenaWorkGroup |  traffic-w4-redeploy-wg                                  |
+|  Glue Database created by CloudFormation           |  CreatedGlueDatabase    |  traffic_w4_redeploy_db                                  |
++----------------------------------------------------+-------------------------+----------------------------------------------------------+
+--- Verifying recreated bucket encryption & public block ---
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+--- Cleaning up temporary test stack ---
+-> CFN DELETE CLEANUP: PASS (DELETE_COMPLETE)
+
+==========================================================================
+WEEK 4 E2E TEST COMPLETE -> Saved to week4_e2e_test_report.txt
+==========================================================================
