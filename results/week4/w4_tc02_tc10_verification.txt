@@ -1,0 +1,129 @@
+=== W4 FINAL VERIFICATION (TC02 EBS & TC10 CFN STACKS) ===
+UTC Time : 2026-12-31 05:36:10 UTC
+Account  : 373453164036
+Region   : us-east-1
+
+=== [1] ACTUAL WEEK 2 EMR EBS CONFIG (j-030773234EWTY0RNWMZC) ===
+{
+    "Id": "j-030773234EWTY0RNWMZC",
+    "Name": "traffic-emr-w2-etl",
+    "Release": "emr-spark-8.0.0",
+    "EbsRootVolumeSize": null,
+    "InstanceCollectionType": "INSTANCE_GROUP",
+    "InstanceGroups": [
+        {
+            "Role": "MASTER",
+            "Type": "m4.large",
+            "Count": 1,
+            "EbsConfig": [
+                {
+                    "VolumeType": "gp2",
+                    "SizeInGB": 32
+                }
+            ]
+        },
+        {
+            "Role": "CORE",
+            "Type": "m4.large",
+            "Count": 2,
+            "EbsConfig": [
+                {
+                    "VolumeType": "gp2",
+                    "SizeInGB": 32
+                }
+            ]
+        }
+    ]
+}
+
+=== [2] CLOUDFORMATION STACKS OWNERSHIP CHECK (READ-ONLY) ===
+--- Stack: c240753a6036346l19058749t1w373453164036 ---
+{
+    "StackName": "c240753a6036346l19058749t1w373453164036",
+    "Status": "CREATE_COMPLETE",
+    "Created": "2026-12-10T15:49:47.039000+00:00",
+    "Description": "associate Learner Lab template (academy)",
+    "Tags": [
+        {
+            "Key": "cloudlab",
+            "Value": "c240753a6036346l19058749t1w373453164036"
+        }
+    ]
+}
+-----------------------------------------------------------------------------------------------------
+|                                        ListStackResources                                         |
++------------------------------------+------------------+-------------------------------------------+
+|              LogicalId             |     Status       |                   Type                    |
++------------------------------------+------------------+-------------------------------------------+
+|  Custom1                           |  CREATE_COMPLETE |  Custom::InvokeLambda                     |
+|  EventRule                         |  CREATE_COMPLETE |  AWS::Events::Rule                        |
+|  InvokeRCF                         |  CREATE_COMPLETE |  AWS::CloudFormation::CustomResource      |
+|  InvokeRedshiftEventSubscription   |  CREATE_COMPLETE |  Custom::InvokeRedshiftEventSubscription  |
+|  LabEksClusterRole                 |  CREATE_COMPLETE |  AWS::IAM::Role                           |
+|  LabEksNodeRole                    |  CREATE_COMPLETE |  AWS::IAM::Role                           |
+|  LabInstanceProfile                |  CREATE_COMPLETE |  AWS::IAM::InstanceProfile                |
+|  LabRole                           |  CREATE_COMPLETE |  AWS::IAM::Role                           |
+|  LambdaSLRRole                     |  CREATE_COMPLETE |  AWS::IAM::Role                           |
+|  MainMonitoringFunction            |  CREATE_COMPLETE |  AWS::Lambda::Function                    |
+|  ModLabRole                        |  CREATE_COMPLETE |  AWS::Lambda::Function                    |
+|  PermissionForEventsToInvokeLambda |  CREATE_COMPLETE |  AWS::Lambda::Permission                  |
+|  RedshiftEventSubscription         |  CREATE_COMPLETE |  AWS::Lambda::Function                    |
+|  RedshiftIAMLabPolicy              |  CREATE_COMPLETE |  AWS::IAM::Policy                         |
+|  RedshiftOverwatch                 |  CREATE_COMPLETE |  AWS::Lambda::Function                    |
+|  RedshiftRole                      |  CREATE_COMPLETE |  AWS::IAM::Role                           |
+|  RedshiftSNS                       |  CREATE_COMPLETE |  AWS::SNS::Topic                          |
+|  RoleCreationFunction              |  CREATE_COMPLETE |  AWS::Lambda::Function                    |
+|  RoleForLambdaModLabRole           |  CREATE_COMPLETE |  AWS::IAM::Role                           |
+|  SNSTopicPermission                |  CREATE_COMPLETE |  AWS::Lambda::Permission                  |
+|  VocLabPolicy1                     |  CREATE_COMPLETE |  AWS::IAM::ManagedPolicy                  |
+|  VocLabPolicy2                     |  CREATE_COMPLETE |  AWS::IAM::ManagedPolicy                  |
+|  VocLabPolicy3                     |  CREATE_COMPLETE |  AWS::IAM::ManagedPolicy                  |
+|  myRedshiftRole                    |  CREATE_COMPLETE |  AWS::IAM::Role                           |
+|  resourceFunctionRule              |  CREATE_COMPLETE |  AWS::Events::Rule                        |
+|  resourceFunctionRulePermission    |  CREATE_COMPLETE |  AWS::Lambda::Permission                  |
++------------------------------------+------------------+-------------------------------------------+
+--- Stack: c225879a5699786l16696266t1w373453164036 ---
+{
+    "StackName": "c225879a5699786l16696266t1w373453164036",
+    "Status": "DELETE_FAILED",
+    "Created": "2026-09-10T21:42:31.854000+00:00",
+    "Description": "VPC with an Amazon Linux LAMP instance in a public subnet",
+    "Tags": [
+        {
+            "Key": "cloudlab",
+            "Value": "c225879a5699786l16696266t1w373453164036"
+        }
+    ]
+}
+-----------------------------------------------------------------------------------------------------
+|                                        ListStackResources                                         |
++--------------------------------------+------------------+-----------------------------------------+
+|               LogicalId              |     Status       |                  Type                   |
++--------------------------------------+------------------+-----------------------------------------+
+|  AttachGateway                       |  DELETE_COMPLETE |  AWS::EC2::VPCGatewayAttachment         |
+|  CliHostInstance                     |  DELETE_COMPLETE |  AWS::EC2::Instance                     |
+|  CliHostInstanceSG                   |  DELETE_COMPLETE |  AWS::EC2::SecurityGroup                |
+|  EIP                                 |  DELETE_COMPLETE |  AWS::EC2::EIP                          |
+|  IAMPolicy                           |  DELETE_COMPLETE |  AWS::IAM::ManagedPolicy                |
+|  IAMUser                             |  DELETE_COMPLETE |  AWS::IAM::User                         |
+|  IAMUserAccessKey                    |  DELETE_COMPLETE |  AWS::IAM::AccessKey                    |
+|  IamPolicy                           |  DELETE_COMPLETE |  AWS::IAM::Policy                       |
+|  IamRoleForLambda                    |  DELETE_COMPLETE |  AWS::IAM::Role                         |
+|  InternetGateway                     |  DELETE_COMPLETE |  AWS::EC2::InternetGateway              |
+|  MomPopCafeInstance                  |  DELETE_COMPLETE |  AWS::EC2::Instance                     |
+|  MomPopCafeSecurityGroup             |  DELETE_SKIPPED  |  AWS::EC2::SecurityGroup                |
+|  MomPopIamRole                       |  DELETE_COMPLETE |  AWS::IAM::Role                         |
+|  MomPopInstanceProfile               |  DELETE_COMPLETE |  AWS::IAM::InstanceProfile              |
+|  NATGateway                          |  DELETE_COMPLETE |  AWS::EC2::NatGateway                   |
+|  PrivateRoute                        |  DELETE_COMPLETE |  AWS::EC2::Route                        |
+|  PrivateRouteTable                   |  DELETE_COMPLETE |  AWS::EC2::RouteTable                   |
+|  PrivateSubnet1                      |  DELETE_COMPLETE |  AWS::EC2::Subnet                       |
+|  PrivateSubnet1RouteTableAssociation |  DELETE_COMPLETE |  AWS::EC2::SubnetRouteTableAssociation  |
+|  PublicRoute                         |  DELETE_COMPLETE |  AWS::EC2::Route                        |
+|  PublicRouteTable                    |  DELETE_COMPLETE |  AWS::EC2::RouteTable                   |
+|  PublicSubnet1                       |  DELETE_SKIPPED  |  AWS::EC2::Subnet                       |
+|  PublicSubnet1RouteTableAssociation  |  DELETE_COMPLETE |  AWS::EC2::SubnetRouteTableAssociation  |
+|  VPC                                 |  DELETE_FAILED   |  AWS::EC2::VPC                          |
+|  salesAnalysisReportDERole           |  DELETE_COMPLETE |  AWS::IAM::Role                         |
+|  salesAnalysisReportRole             |  DELETE_COMPLETE |  AWS::IAM::Role                         |
++--------------------------------------+------------------+-----------------------------------------+
