@@ -1,0 +1,7 @@
+﻿"Service","CostUSD","SharePercent"
+"EC2 Compute","1.75","66.04"
+"Elastic MapReduce","0.5","18.87"
+"S3","0.15","5.66"
+"EC2 Other","0.12","4.53"
+"Virtual Private Cloud","0.09","3.4"
+"Others","0.04","1.51"

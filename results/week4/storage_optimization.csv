@@ -1,0 +1,4 @@
+﻿"Dataset","Bytes","GB","ReductionPercent"
+"Raw CSV","9358913432","9.3589","0"
+"Curated Parquet","2962939312","2.9629","68.34"
+"Aggregated Parquet","81813290","0.0818","99.13"

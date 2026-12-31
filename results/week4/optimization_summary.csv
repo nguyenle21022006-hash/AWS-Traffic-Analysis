@@ -1,0 +1,8 @@
+﻿Technique,Metric,Before,After,Unit,ReductionPercent
+Storage Optimization,Storage Size,9358913432,2962939312,Bytes,68.34
+Aggregation,Storage Size,9358913432,81813290,Bytes,99.13
+Pre-aggregation,Data Scanned,23951344,60355,Bytes,99.75
+Pre-aggregation,Total Execution Time,1602,863,Milliseconds,46.13
+Pre-aggregation,Estimated Athena Cost,0.00012,0.00005,USD,58.33
+Partition Pruning,Data Scanned,1937815,1937815,Bytes,0
+Partition Pruning,Total Execution Time,1609,1068,Milliseconds,33.62
